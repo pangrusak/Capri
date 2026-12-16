@@ -20,7 +20,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Ika | Personal AI Workflow Assistant",
+  title: "Capri | Personal AI Workflow Assistant",
   description: "Automate app integrations, get smart daily briefings, and maximize your productivity with your custom AI companion.",
   icons: {
     icon: "/logo.png",

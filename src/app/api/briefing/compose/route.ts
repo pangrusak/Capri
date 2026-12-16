@@ -19,7 +19,7 @@ export async function POST(request: Request) {
         let lastError: any = null;
 
         const prompt = `
-You are Optimus, a personal AI workflow assistant.
+You are Capri, a personal AI workflow assistant.
 Write a message or reply to be sent via ${platform.toUpperCase()}.
 Use the context below to inform your response:
 "${context}"

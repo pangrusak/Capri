@@ -18,7 +18,7 @@ export default function PressBand() {
               knows what matters next.”
             </blockquote>
             <p className="mt-6 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">
-              The Ika promise
+              The Capri promise
             </p>
           </div>
 

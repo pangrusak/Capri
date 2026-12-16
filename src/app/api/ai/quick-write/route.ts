@@ -49,9 +49,9 @@ Now, based on that style, `;
       } else if (format === "ideas") {
         instruction = `Brainstorm a list of 5 creative ideas or next steps for: "${prompt}". Use a ${tone} tone and make it highly actionable.`;
       } else if (format === "alert-summary") {
-        instruction = `You are Optimus, an AI assistant. Analyze and summarize the following system alert in 1 or 2 sentences. Clearly highlight what action is needed. Alert Details: "${prompt}".`;
+        instruction = `You are Capri, an AI assistant. Analyze and summarize the following system alert in 1 or 2 sentences. Clearly highlight what action is needed. Alert Details: "${prompt}".`;
       } else if (format === "alert-reply") {
-        instruction = `You are Optimus, an AI assistant. Draft a concise and professional reply message to respond to this alert: "${prompt}". Output only the reply itself.`;
+        instruction = `You are Capri, an AI assistant. Draft a concise and professional reply message to respond to this alert: "${prompt}". Output only the reply itself.`;
       } else {
         instruction = `Write a short draft responding to the prompt: "${prompt}". Use a ${tone} tone.`;
       }
@@ -120,7 +120,7 @@ Now, based on that style, `;
 
       return NextResponse.json({
         success: true,
-        text: `🤖 **[Optimus Quick-Write - Sandbox Fallback]** (Gemini API key currently rate-limited)\n\n${fallbackText}`,
+        text: `🤖 **[Capri Quick-Write - Sandbox Fallback]** (Gemini API key currently rate-limited)\n\n${fallbackText}`,
         modelUsed: "sandbox-fallback"
       });
     }

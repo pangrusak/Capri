@@ -146,7 +146,7 @@ export async function POST(request: Request) {
       try {
         const model = genAI.getGenerativeModel({
           model: modelName,
-          systemInstruction: (systemInstruction || "You are Optimus, a personal AI workflow assistant.") + dynamicContext,
+          systemInstruction: (systemInstruction || "You are Capri, a personal AI workflow assistant.") + dynamicContext,
           tools: [
             {
               functionDeclarations: [
@@ -618,19 +618,19 @@ export async function POST(request: Request) {
               const emailLines = liveEmails.map((email: any, index: number) => {
                 return `  ${index + 1}. **${email.from}** (${email.date}): *${email.subject}* - "${email.snippet}"`;
               }).join("\n");
-              reply = `🤖 **[Optimus Assistant - Live Summary (Sandbox Fallback)]**\n\nMy Gemini API key is rate-limited, but I successfully retrieved your live inbox via Google APIs:\n\n* **Inbox Status**: ${liveEmails.length} unread emails found.\n* **Threads**:\n${emailLines}\n\nLet me know if you would like me to draft a response to any of these!`;
+              reply = `🤖 **[Capri Assistant - Live Summary (Sandbox Fallback)]**\n\nMy Gemini API key is rate-limited, but I successfully retrieved your live inbox via Google APIs:\n\n* **Inbox Status**: ${liveEmails.length} unread emails found.\n* **Threads**:\n${emailLines}\n\nLet me know if you would like me to draft a response to any of these!`;
             } else {
-              reply = `🤖 **[Optimus Assistant - Live Inbox (Sandbox Fallback)]**\n\nI connected to your Gmail account, but no unread emails were found in your inbox right now.`;
+              reply = `🤖 **[Capri Assistant - Live Inbox (Sandbox Fallback)]**\n\nI connected to your Gmail account, but no unread emails were found in your inbox right now.`;
             }
           } catch (fetchErr) {
             console.error("Failed to fetch live emails during fallback:", fetchErr);
-            reply = `🤖 **[Optimus Assistant - Sandbox Fallback]**\n\nMy Gemini API key is rate-limited. I tried to pull your live Gmail inbox but encountered an authorization error. Here are your sandbox emails:\n\n* **Sarah Miller** (10:45 AM): *Project specifications for redesign* - "Hey! Just wanted to follow up on the website redesign spec..."\n* **GitHub Alerts** (9:15 AM): *[GitHub] Build Success: Optimus workflow-pipeline*\n* **Elena Rostova** (Yesterday): *Guest speaker request: Technical Panel next Tuesday*`;
+            reply = `🤖 **[Capri Assistant - Sandbox Fallback]**\n\nMy Gemini API key is rate-limited. I tried to pull your live Gmail inbox but encountered an authorization error. Here are your sandbox emails:\n\n* **Sarah Miller** (10:45 AM): *Project specifications for redesign* - "Hey! Just wanted to follow up on the website redesign spec..."\n* **GitHub Alerts** (9:15 AM): *[GitHub] Build Success: Capri workflow-pipeline*\n* **Elena Rostova** (Yesterday): *Guest speaker request: Technical Panel next Tuesday*`;
           }
         } else {
-          reply = `🤖 **[Optimus Assistant - Sandbox Fallback]**\n\nIt looks like my primary Google Gemini API quota has been exceeded for the moment. However, I can still retrieve your inbox summary: \n\n* **Inbox Status**: 3 unread emails detected.\n* **Latest Threads**:\n  1. **Sarah Miller** (10:45 AM): *Project specifications for redesign* - "Hey! Just wanted to follow up on the website redesign spec..."\n  2. **GitHub Alerts** (9:15 AM): *[GitHub] Build Success: Optimus workflow-pipeline*\n  3. **Elena Rostova** (Yesterday): *Guest speaker request: Technical Panel next Tuesday*\n\nLet me know if you would like me to draft a response to any of these!`;
+          reply = `🤖 **[Capri Assistant - Sandbox Fallback]**\n\nIt looks like my primary Google Gemini API quota has been exceeded for the moment. However, I can still retrieve your inbox summary: \n\n* **Inbox Status**: 3 unread emails detected.\n* **Latest Threads**:\n  1. **Sarah Miller** (10:45 AM): *Project specifications for redesign* - "Hey! Just wanted to follow up on the website redesign spec..."\n  2. **GitHub Alerts** (9:15 AM): *[GitHub] Build Success: Capri workflow-pipeline*\n  3. **Elena Rostova** (Yesterday): *Guest speaker request: Technical Panel next Tuesday*\n\nLet me know if you would like me to draft a response to any of these!`;
         }
       } else if (userMessage.includes("calendar") || userMessage.includes("meeting") || userMessage.includes("today") || userMessage.includes("schedule") || userMessage.includes("prep")) {
-        reply = `🤖 **[Optimus Assistant - Sandbox Fallback]**\n\nMy Gemini API key is currently rate-limited. Here is your local calendar schedule for today:\n\n* **9:00 AM — 9:30 AM**: Standup Sync (Video Meeting)\n* **1:00 PM — 3:00 PM**: Refactoring block (Focus block)\n\n*Tip: You can add or manage events directly in the Calendar widget on the main dashboard tab!*`;
+        reply = `🤖 **[Capri Assistant - Sandbox Fallback]**\n\nMy Gemini API key is currently rate-limited. Here is your local calendar schedule for today:\n\n* **9:00 AM — 9:30 AM**: Standup Sync (Video Meeting)\n* **1:00 PM — 3:00 PM**: Refactoring block (Focus block)\n\n*Tip: You can add or manage events directly in the Calendar widget on the main dashboard tab!*`;
       } else if (userMessage.includes("whatsapp") || userMessage.includes("message")) {
         try {
           console.log("[AI Chat Sandbox Fallback] Attempting live WhatsApp fetch...");
@@ -654,7 +654,7 @@ export async function POST(request: Request) {
               const historyRes = await whatsappManager.executeTool("whatsapp.read_chat_history", { phone: matched.id || matched.name }, userId || "default_user");
               if (historyRes.success && historyRes.history.length > 0) {
                 const latestMsg = historyRes.history[historyRes.history.length - 1];
-                reply = `🤖 **[Optimus Assistant - Live WhatsApp (Sandbox Fallback)]**\n\nMy Gemini API key is rate-limited, but I successfully retrieved your live WhatsApp messages from **${matched.name}**:\n\n* **Sender**: ${latestMsg.sender === "you" ? "You" : latestMsg.senderName || matched.name}\n* **Message**: "${latestMsg.message}"\n* **Time**: ${latestMsg.time}\n\n*All recent messages in this thread*:\n${historyRes.history.slice(-5).map((m: any) => `  - **${m.sender === "you" ? "You" : m.senderName || matched.name}**: "${m.message}" (${m.time})`).join("\n")}`;
+                reply = `🤖 **[Capri Assistant - Live WhatsApp (Sandbox Fallback)]**\n\nMy Gemini API key is rate-limited, but I successfully retrieved your live WhatsApp messages from **${matched.name}**:\n\n* **Sender**: ${latestMsg.sender === "you" ? "You" : latestMsg.senderName || matched.name}\n* **Message**: "${latestMsg.message}"\n* **Time**: ${latestMsg.time}\n\n*All recent messages in this thread*:\n${historyRes.history.slice(-5).map((m: any) => `  - **${m.sender === "you" ? "You" : m.senderName || matched.name}**: "${m.message}" (${m.time})`).join("\n")}`;
               }
             }
           }
@@ -665,7 +665,7 @@ export async function POST(request: Request) {
               const msgsList = recentRes.messages.map((m: any, idx: number) => {
                 return `  ${idx + 1}. **${m.senderName || m.from}** (${m.time}): "${m.body}"`;
               }).join("\n");
-              reply = `🤖 **[Optimus Assistant - Live WhatsApp (Sandbox Fallback)]**\n\nMy Gemini API key is rate-limited, but I successfully fetched your latest WhatsApp messages:\n\n${msgsList}`;
+              reply = `🤖 **[Capri Assistant - Live WhatsApp (Sandbox Fallback)]**\n\nMy Gemini API key is rate-limited, but I successfully fetched your latest WhatsApp messages:\n\n${msgsList}`;
             }
           }
         } catch (fetchErr) {
@@ -673,10 +673,10 @@ export async function POST(request: Request) {
         }
 
         if (!reply) {
-          reply = `🤖 **[Optimus Assistant - Sandbox Fallback]**\n\nI am currently rate-limited by Gemini API quotas, but your WhatsApp Web Gateway is connected! \n\n* **Active node**: Baileys Web Gateway (listening for incoming messages)\n* **Simulated activity**: John requested a review of the mobile dashboard layouts.\n\nYou can use the WhatsApp tool playground under the **Integrations** tab to test sending and receiving messages directly.`;
+          reply = `🤖 **[Capri Assistant - Sandbox Fallback]**\n\nI am currently rate-limited by Gemini API quotas, but your WhatsApp Web Gateway is connected! \n\n* **Active node**: Baileys Web Gateway (listening for incoming messages)\n* **Simulated activity**: John requested a review of the mobile dashboard layouts.\n\nYou can use the WhatsApp tool playground under the **Integrations** tab to test sending and receiving messages directly.`;
         }
       } else {
-        reply = `🤖 **[Optimus Assistant - Sandbox Fallback]**\n\nI'm currently hitting Google Gemini API rate limits (Error 429: Too Many Requests). \n\nWhile we wait for the quota window to reset, you can still use the interactive widgets on the dashboard (Sticky Notes, Quick Tasks, Calendar, and the Integrations playground). Feel free to ask me to check your **emails**, **calendar**, or **WhatsApp status**, and I will retrieve the live data for you!`;
+        reply = `🤖 **[Capri Assistant - Sandbox Fallback]**\n\nI'm currently hitting Google Gemini API rate limits (Error 429: Too Many Requests). \n\nWhile we wait for the quota window to reset, you can still use the interactive widgets on the dashboard (Sticky Notes, Quick Tasks, Calendar, and the Integrations playground). Feel free to ask me to check your **emails**, **calendar**, or **WhatsApp status**, and I will retrieve the live data for you!`;
       }
 
       return NextResponse.json({

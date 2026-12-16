@@ -32,7 +32,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const [briefingLoading, setBriefingLoading] = useState(false);
   const [alerts, setAlerts] = useState<any[]>([]);
   const [chatMessages, setChatMessages] = useState<Array<{ role: "user" | "assistant"; content: string }>>([
-    { role: "assistant", content: "Hello! I am Ika, your workflow assistant. Ask me anything, or click 'What's on today?' to get a complete daily overview." }
+    { role: "assistant", content: "Hello! I am Capri, your workflow assistant. Ask me anything, or click 'What's on today?' to get a complete daily overview." }
   ]);
   const [customApiKey, setCustomApiKey] = useState("");
 

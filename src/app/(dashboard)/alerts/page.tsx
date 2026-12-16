@@ -457,7 +457,7 @@ export default function AlertsPage() {
               {isAiLoading && (
                 <div className="flex items-center gap-3 p-4 bg-zinc-50 dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">
                   <RefreshCw className="w-4 h-4 text-purple-500 animate-spin" />
-                  <span className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Ika AI is processing...</span>
+                  <span className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Capri AI is processing...</span>
                 </div>
               )}
 

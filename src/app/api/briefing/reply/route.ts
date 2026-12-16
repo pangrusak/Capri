@@ -25,7 +25,7 @@ export async function POST(request: Request) {
       message: `Reply task queued for ${app}`
     });
   } catch (err: any) {
-    console.error("[Optimus Reply API] Error queuing reply task:", err);
+    console.error("[Capri Reply API] Error queuing reply task:", err);
     return NextResponse.json(
       { success: false, error: err.message || "Failed to trigger reply task" },
       { status: 500 }

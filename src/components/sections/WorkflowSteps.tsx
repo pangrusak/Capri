@@ -8,7 +8,7 @@ const steps = [
     n: "01",
     icon: <Link2 className="h-5 w-5" />,
     title: "Connect",
-    body: "Authorize your channels with OAuth. Ika starts indexing in the background, no setup, no scripts.",
+    body: "Authorize your channels with OAuth. Capri starts indexing in the background, no setup, no scripts.",
     accent: "var(--salmon)",
   },
   {

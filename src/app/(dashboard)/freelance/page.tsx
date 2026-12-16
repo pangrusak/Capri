@@ -275,12 +275,12 @@ export default function FreelanceCRMPage() {
       setTimerLimitSeconds(null);
       
       // Remove from localStorage
-      localStorage.removeItem("optimus_timer_running");
-      localStorage.removeItem("optimus_timer_project_id");
-      localStorage.removeItem("optimus_timer_description");
-      localStorage.removeItem("optimus_timer_start_time");
-      localStorage.removeItem("optimus_timer_mode");
-      localStorage.removeItem("optimus_timer_limit_seconds");
+      localStorage.removeItem("capri_timer_running");
+      localStorage.removeItem("capri_timer_project_id");
+      localStorage.removeItem("capri_timer_description");
+      localStorage.removeItem("capri_timer_start_time");
+      localStorage.removeItem("capri_timer_mode");
+      localStorage.removeItem("capri_timer_limit_seconds");
     } catch (err: any) {
       console.error("Auto-save time log failed:", err);
     }
@@ -288,13 +288,13 @@ export default function FreelanceCRMPage() {
 
   // Load timer state from localStorage on mount
   useEffect(() => {
-    const savedRunning = localStorage.getItem("optimus_timer_running");
+    const savedRunning = localStorage.getItem("capri_timer_running");
     if (savedRunning === "true") {
-      const savedProj = localStorage.getItem("optimus_timer_project_id") || "";
-      const savedDesc = localStorage.getItem("optimus_timer_description") || "";
-      const savedStart = localStorage.getItem("optimus_timer_start_time") || "";
-      const savedMode = (localStorage.getItem("optimus_timer_mode") || "stopwatch") as "stopwatch" | "countdown";
-      const savedLimit = localStorage.getItem("optimus_timer_limit_seconds");
+      const savedProj = localStorage.getItem("capri_timer_project_id") || "";
+      const savedDesc = localStorage.getItem("capri_timer_description") || "";
+      const savedStart = localStorage.getItem("capri_timer_start_time") || "";
+      const savedMode = (localStorage.getItem("capri_timer_mode") || "stopwatch") as "stopwatch" | "countdown";
+      const savedLimit = localStorage.getItem("capri_timer_limit_seconds");
       
       if (savedStart) {
         const diffSeconds = Math.floor((Date.now() - new Date(savedStart).getTime()) / 1000);
@@ -358,21 +358,21 @@ export default function FreelanceCRMPage() {
     setIsTimerRunning(true);
     setTimerStartTime(nowISO);
     
-    localStorage.setItem("optimus_timer_running", "true");
-    localStorage.setItem("optimus_timer_project_id", timerProjectId);
-    localStorage.setItem("optimus_timer_description", timerDescription);
-    localStorage.setItem("optimus_timer_start_time", nowISO);
-    localStorage.setItem("optimus_timer_mode", timerMode);
+    localStorage.setItem("capri_timer_running", "true");
+    localStorage.setItem("capri_timer_project_id", timerProjectId);
+    localStorage.setItem("capri_timer_description", timerDescription);
+    localStorage.setItem("capri_timer_start_time", nowISO);
+    localStorage.setItem("capri_timer_mode", timerMode);
     
     if (timerMode === "countdown") {
       const limitSecs = countdownDuration * 60;
       setTimerLimitSeconds(limitSecs);
       setTimerElapsed(limitSecs);
-      localStorage.setItem("optimus_timer_limit_seconds", String(limitSecs));
+      localStorage.setItem("capri_timer_limit_seconds", String(limitSecs));
     } else {
       setTimerLimitSeconds(null);
       setTimerElapsed(0);
-      localStorage.removeItem("optimus_timer_limit_seconds");
+      localStorage.removeItem("capri_timer_limit_seconds");
     }
     
     toast.success("Timer started!");
@@ -476,12 +476,12 @@ export default function FreelanceCRMPage() {
       setShowStopTimerModal(false);
       
       // Remove from localStorage
-      localStorage.removeItem("optimus_timer_running");
-      localStorage.removeItem("optimus_timer_project_id");
-      localStorage.removeItem("optimus_timer_description");
-      localStorage.removeItem("optimus_timer_start_time");
-      localStorage.removeItem("optimus_timer_mode");
-      localStorage.removeItem("optimus_timer_limit_seconds");
+      localStorage.removeItem("capri_timer_running");
+      localStorage.removeItem("capri_timer_project_id");
+      localStorage.removeItem("capri_timer_description");
+      localStorage.removeItem("capri_timer_start_time");
+      localStorage.removeItem("capri_timer_mode");
+      localStorage.removeItem("capri_timer_limit_seconds");
     } catch (err: any) {
       toast.error(err.message);
     }
@@ -591,12 +591,12 @@ export default function FreelanceCRMPage() {
     setOutreachList(mockOutreach);
 
     // Save to local storage for persistent guest preview
-    localStorage.setItem("optimus_clients", JSON.stringify(mockClients));
-    localStorage.setItem("optimus_projects", JSON.stringify(mockProjects));
-    localStorage.setItem("optimus_timeLogs", JSON.stringify(mockTime));
-    localStorage.setItem("optimus_invoices", JSON.stringify(mockInvoices));
-    localStorage.setItem("optimus_transactions", JSON.stringify(mockTrans));
-    localStorage.setItem("optimus_outreach", JSON.stringify(mockOutreach));
+    localStorage.setItem("capri_clients", JSON.stringify(mockClients));
+    localStorage.setItem("capri_projects", JSON.stringify(mockProjects));
+    localStorage.setItem("capri_timeLogs", JSON.stringify(mockTime));
+    localStorage.setItem("capri_invoices", JSON.stringify(mockInvoices));
+    localStorage.setItem("capri_transactions", JSON.stringify(mockTrans));
+    localStorage.setItem("capri_outreach", JSON.stringify(mockOutreach));
   };
 
   // Fetch from database or localstorage
@@ -629,12 +629,12 @@ export default function FreelanceCRMPage() {
         setOutreachList(oRes.data || []);
       } else {
         // Preview mode loads from localStorage
-        const localClients = localStorage.getItem("optimus_clients");
-        const localProjects = localStorage.getItem("optimus_projects");
-        const localTime = localStorage.getItem("optimus_timeLogs");
-        const localInvoices = localStorage.getItem("optimus_invoices");
-        const localTrans = localStorage.getItem("optimus_transactions");
-        const localOutreach = localStorage.getItem("optimus_outreach");
+        const localClients = localStorage.getItem("capri_clients");
+        const localProjects = localStorage.getItem("capri_projects");
+        const localTime = localStorage.getItem("capri_timeLogs");
+        const localInvoices = localStorage.getItem("capri_invoices");
+        const localTrans = localStorage.getItem("capri_transactions");
+        const localOutreach = localStorage.getItem("capri_outreach");
 
         if (localClients) {
           setClients(JSON.parse(localClients));
@@ -664,7 +664,7 @@ export default function FreelanceCRMPage() {
   // Synchronize helper for sandbox mutations
   const updateLocalStorage = (key: string, data: any) => {
     if (!user) {
-      localStorage.setItem(`optimus_${key}`, JSON.stringify(data));
+      localStorage.setItem(`capri_${key}`, JSON.stringify(data));
     }
   };
 
@@ -1056,7 +1056,7 @@ export default function FreelanceCRMPage() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `Ika_Freelance_Outreach_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute("download", `Capri_Freelance_Outreach_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1072,7 +1072,7 @@ export default function FreelanceCRMPage() {
 
     const invoiceText = `Hello ${clientName},
 
-This is invoice ${showSendInvoiceModal.invoice_number} from Ika.
+This is invoice ${showSendInvoiceModal.invoice_number} from Capri.
 Total Amount Due: ৳${showSendInvoiceModal.amount.toFixed(2)}
 Due Date: ${showSendInvoiceModal.due_date}
 
@@ -1093,7 +1093,7 @@ Thank you for your business!`;
           platform: sendInvoiceForm.platform,
           recipient: sendInvoiceForm.recipient,
           message: sendInvoiceForm.platform === "gmail"
-            ? `Subject: Invoice ${showSendInvoiceModal.invoice_number} | Ika Work\n\n${invoiceText}`
+            ? `Subject: Invoice ${showSendInvoiceModal.invoice_number} | Capri Work\n\n${invoiceText}`
             : invoiceText,
           userId: user?.id || null,
           gmailAccessToken: typeof window !== "undefined" ? localStorage.getItem("gmail_access_token") : null,
@@ -1744,12 +1744,12 @@ Thank you for your business!`;
                               setTimerStartTime(null);
                               setTimerElapsed(0);
                               setTimerLimitSeconds(null);
-                              localStorage.removeItem("optimus_timer_running");
-                              localStorage.removeItem("optimus_timer_project_id");
-                              localStorage.removeItem("optimus_timer_description");
-                              localStorage.removeItem("optimus_timer_start_time");
-                              localStorage.removeItem("optimus_timer_mode");
-                              localStorage.removeItem("optimus_timer_limit_seconds");
+                              localStorage.removeItem("capri_timer_running");
+                              localStorage.removeItem("capri_timer_project_id");
+                              localStorage.removeItem("capri_timer_description");
+                              localStorage.removeItem("capri_timer_start_time");
+                              localStorage.removeItem("capri_timer_mode");
+                              localStorage.removeItem("capri_timer_limit_seconds");
                               toast.info("Timer session cancelled.");
                             }
                           }}
@@ -1999,7 +1999,7 @@ Thank you for your business!`;
                   <h4 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider">AI Client Hunter (Voice or Text)</h4>
                 </div>
                 <p className="text-[11px] text-zinc-550 dark:text-zinc-450 mb-3 font-medium">
-                  Speak or paste contact information for one or multiple leads (e.g. name, email, website, LinkedIn URL, phone, and notes). Ika AI will automatically parse and organize them.
+                  Speak or paste contact information for one or multiple leads (e.g. name, email, website, LinkedIn URL, phone, and notes). Capri AI will automatically parse and organize them.
                 </p>
                 <div className="flex flex-col gap-3">
                   <textarea
@@ -2938,9 +2938,9 @@ Thank you for your business!`;
                   <p className="text-xs text-zinc-500 mt-1 font-mono">{showInvoicePreviewModal.invoice_number}</p>
                 </div>
                 <div className="text-right">
-                  <h4 className="font-extrabold text-sm text-zinc-900">Ika Workspace</h4>
+                  <h4 className="font-extrabold text-sm text-zinc-900">Capri Workspace</h4>
                   <p className="text-[10px] text-zinc-550">Billing Department</p>
-                  <p className="text-[10px] text-zinc-400">admin@ika.ai</p>
+                  <p className="text-[10px] text-zinc-400">admin@capri.ai</p>
                 </div>
               </div>
 

@@ -22,7 +22,7 @@ interface CalendarEvent {
   meetingLink?: string;
 }
 
-const STORAGE_KEY = "optimus_calendar_events";
+const STORAGE_KEY = "capri_calendar_events";
 
 function loadStoredEvents(): CalendarEvent[] {
   if (typeof window === "undefined") return [];
@@ -243,7 +243,7 @@ export default function CalendarWidget() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             customApiKey: apiKey,
-            systemInstruction: "You are Optimus, an AI meeting preparation assistant. Generate a concise, actionable meeting prep brief.",
+            systemInstruction: "You are Capri, an AI meeting preparation assistant. Generate a concise, actionable meeting prep brief.",
             messages: [{
               role: "user",
               content: `Generate a brief meeting preparation summary for the following event:\n\nTitle: "${nextMtg.summary}"\nTime: ${formatTime(nextMtg.startISO)} — ${formatTime(nextMtg.endISO)}\nDate: ${new Date(nextMtg.startISO).toLocaleDateString()}\n${nextMtg.meetingLink ? `Link: ${nextMtg.meetingLink}` : ""}\n\nProvide 3-5 bullet points covering: key discussion points to prepare, potential decisions needed, and any context from the meeting title. Keep it professional and concise.`

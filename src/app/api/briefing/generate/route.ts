@@ -114,7 +114,7 @@ const getFallbackBriefing = (connectedApps: Record<string, boolean>, userId: str
   // Ensure we have at least some priorities if no apps are connected
   if (priorities.length === 0) {
     priorities.push({
-      app: "optimus",
+      app: "capri",
       title: "Configure Integrations",
       time: "Now",
       description: "Connect Gmail, WhatsApp, or Slack to begin compiling live briefs and priorities.",
@@ -216,7 +216,7 @@ ${formattedEmails}
     }
     
     if (!apiKey) {
-      console.warn("[Optimus Briefing API] Gemini API key not found. Using high-fidelity mock compiler.");
+      console.warn("[Capri Briefing API] Gemini API key not found. Using high-fidelity mock compiler.");
       return NextResponse.json(getFallbackBriefing(connectedApps, userId, gmailEmails));
     }
 
@@ -228,7 +228,7 @@ ${formattedEmails}
 
     const currentDate = new Date().toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
     const prompt = `
-You are Optimus, an advanced AI workflow assistant.
+You are Capri, an advanced AI workflow assistant.
 CURRENT SYSTEM DATE AND TIME: ${currentDate}
 
 Given the following raw notifications and state logs from connected platforms, analyze the information and generate:
@@ -296,7 +296,7 @@ ${rawDataSources.join("\n\n")}
     throw lastError || new Error("All attempt models failed to compile a briefing");
 
   } catch (err: any) {
-    console.error("[Optimus Briefing API] Error compiling briefing with Gemini:", err);
+    console.error("[Capri Briefing API] Error compiling briefing with Gemini:", err);
     // Graceful fallback (using stored connectedApps and real emails if fetched)
     return NextResponse.json(getFallbackBriefing(connectedApps, userId, gmailEmails.length > 0 ? gmailEmails : null));
   }

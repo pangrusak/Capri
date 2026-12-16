@@ -305,7 +305,7 @@ export default function IntegrationsPage() {
           ) : (
             <button
               onClick={() => {
-                window.location.href = `/api/gmail/auth?state=${user?.id || "optimus_gmail_auth"}`;
+                window.location.href = `/api/gmail/auth?state=${user?.id || "capri_gmail_auth"}`;
               }}
               className="w-full py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-red-500/10 cursor-pointer border-none"
             >

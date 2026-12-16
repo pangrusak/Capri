@@ -43,7 +43,7 @@ export default function Hero() {
             </h1>
 
             <p className="body-lg animate-reveal-delay-2 mt-7 max-w-xl">
-              Ika connects Gmail, WhatsApp, Slack, Telegram, LinkedIn and
+              Capri connects Gmail, WhatsApp, Slack, Telegram, LinkedIn and
               Outlook into one shared brain. Get automated chat digests,
               context-aware reminders, and a daily brief written for you.
             </p>

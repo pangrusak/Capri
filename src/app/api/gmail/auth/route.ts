@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const state = searchParams.get("state") || "optimus_gmail_auth";
+  const state = searchParams.get("state") || "capri_gmail_auth";
   const mockParam = searchParams.get("mock");
 
   const clientId = process.env.GOOGLE_CLIENT_ID;

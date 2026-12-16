@@ -189,7 +189,7 @@ export async function POST(request: Request) {
         let lastError: any = null;
 
         const prompt = `
-You are Optimus, an advanced AI workspace dashboard compiler.
+You are Capri, an advanced AI workspace dashboard compiler.
 Generate a structured, actionable briefing summary for the user based on the raw notification logs provided below.
 The briefing configuration name is "${schedule.name}" and the user's primary goal is: "${schedule.description || "General monitoring"}".
 
@@ -286,7 +286,7 @@ You MUST output strictly valid JSON, without any markdown formatting code blocks
       } catch (geminiErr) {
         console.error("[Briefing Process] Gemini AI failure. Generating fallback content:", geminiErr);
         // Fallback using preset mock models
-        briefingSummary = `Optimus aggregated updates for target goal: "${schedule.description || "Active operations"}". We scanned Gmail, Slack, and WhatsApp.`;
+        briefingSummary = `Capri aggregated updates for target goal: "${schedule.description || "Active operations"}". We scanned Gmail, Slack, and WhatsApp.`;
         selectedCategories.forEach((cat) => {
           const app = selectedApps[0] || "gmail";
           briefingCategoriesData[cat] = {
@@ -309,7 +309,7 @@ You MUST output strictly valid JSON, without any markdown formatting code blocks
           count: 1,
           summary: `Aggregated activity under ${cat} category.`,
           items: [
-            { app: app, title: `Optimus auto-alert: ${cat} items`, time: "9:30 AM", description: `Verify and check latest active integrations dashboard feed.` }
+            { app: app, title: `Capri auto-alert: ${cat} items`, time: "9:30 AM", description: `Verify and check latest active integrations dashboard feed.` }
           ]
         };
         const key = cat.toLowerCase().replace("-", "") as keyof typeof briefingStats;

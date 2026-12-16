@@ -89,7 +89,7 @@ export default function SignInPage() {
         <div className="flex flex-col items-center mb-8 text-center">
           <img
             src="/logo.png"
-            alt="Ika Logo"
+            alt="Capri Logo"
             className="w-12 h-12 rounded-2xl object-cover border border-zinc-200 dark:border-zinc-800 shadow-lg shadow-indigo-500/10 dark:shadow-indigo-500/5 mb-4"
           />
           <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">Welcome Back</h1>

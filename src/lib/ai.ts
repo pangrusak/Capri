@@ -12,7 +12,7 @@ export async function invokeGeminiAI(unifiedPayload: string) {
   // We use gemini-2.5-flash as specified in your diagram and chat module
   const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
-  const systemPrompt = `You are the Optimus AI Intelligence Engine. 
+  const systemPrompt = `You are the Capri AI Intelligence Engine. 
 You will receive a JSON string containing recent, unread data from the user's connected apps (Gmail, Slack, WhatsApp, etc).
 Your job is to analyze this data, summarize the most important points, and extract critical action items.
 
@@ -77,7 +77,7 @@ export async function prioritizeTasksWithAI(tasks: any[]) {
 
   const genAI = new GoogleGenerativeAI(apiKey);
 
-  const systemPrompt = `You are the Optimus AI Task Prioritization Engine.
+  const systemPrompt = `You are the Capri AI Task Prioritization Engine.
 You will receive a JSON list of tasks.
 Analyze each task's title and determine its Urgency and Impact.
 Assign an ai_priority_score from 1 (lowest) to 10 (highest).

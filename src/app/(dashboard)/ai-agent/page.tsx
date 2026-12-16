@@ -133,7 +133,7 @@ export default function AIAgentPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: payloadMessages,
-          systemInstruction: "You are Ika Intelligent Agent. Format your responses with markdown. Provide helpful data formatting.",
+          systemInstruction: "You are Capri Intelligent Agent. Format your responses with markdown. Provide helpful data formatting.",
           gmailAccessToken: typeof window !== "undefined" ? localStorage.getItem("gmail_access_token") : null,
           gmailRefreshToken: typeof window !== "undefined" ? localStorage.getItem("gmail_refresh_token") : null,
           localContext: localContext
@@ -286,7 +286,7 @@ export default function AIAgentPage() {
                     <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-md">
                       <Sparkles className="w-3.5 h-3.5 text-white" />
                     </div>
-                    <span className="text-xs font-bold text-zinc-900 dark:text-white">Ika Intelligent Agent</span>
+                    <span className="text-xs font-bold text-zinc-900 dark:text-white">Capri Intelligent Agent</span>
                     <div className="flex items-center gap-1.5 ml-2 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-900/50">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                       <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400">Connected to Gmail & WhatsApp</span>
@@ -345,7 +345,7 @@ export default function AIAgentPage() {
                   <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-md">
                     <Sparkles className="w-3.5 h-3.5 text-white" />
                   </div>
-                  <span className="text-xs font-bold text-zinc-900 dark:text-white">Ika Intelligent Agent</span>
+                  <span className="text-xs font-bold text-zinc-900 dark:text-white">Capri Intelligent Agent</span>
                 </div>
                 <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-6 py-4 rounded-[2rem] rounded-tl-sm shadow-sm flex items-center gap-3">
                   <Loader2 className="w-4 h-4 animate-spin text-purple-500" />

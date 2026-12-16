@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
-const SYSTEM_PROMPT = `You are Optimus, the voice interface for a personal AI assistant. Interpret what the user wants and respond ONLY with valid JSON — no markdown, no explanation.
+const SYSTEM_PROMPT = `You are Capri, the voice interface for a personal AI assistant. Interpret what the user wants and respond ONLY with valid JSON — no markdown, no explanation.
 
 Response format:
 {

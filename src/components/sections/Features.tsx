@@ -35,7 +35,7 @@ const features = [
     icon: <BellRing className="h-5 w-5" />,
     title: "Predictive reminders",
     description:
-      "Ika detects commitments and dates, then logs tasks and reminders before you do.",
+      "Capri detects commitments and dates, then logs tasks and reminders before you do.",
     span: "lg:col-span-3",
     tone: "lime",
     index: "03",
@@ -85,7 +85,7 @@ export default function Features() {
         <div className="mb-14 grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <span className="eyebrow mb-5 block text-ink-muted">
-              Why Ika
+              Why Capri
             </span>
             <h2 className="display-xl">
               A calmer internet,
@@ -95,7 +95,7 @@ export default function Features() {
           </div>
           <div className="md:col-span-5 md:pb-2">
             <p className="body-lg">
-              Stop tab-hopping to check notifications. Ika aggregates your
+              Stop tab-hopping to check notifications. Capri aggregates your
               channels, synthesizes the noise, and hands you the next best
               action.
             </p>

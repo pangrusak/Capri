@@ -67,7 +67,7 @@ export default function InteractiveDemo() {
       icon: <MessageSquare className="h-5 w-5" />,
       isConnected: true,
       sampleData: {
-        label: "Mentions: #ika-alerts",
+        label: "Mentions: #capri-alerts",
         rawText:
           "system-bot: Alert! DB migration failed for workspace token table.\nLead Architect: 'I'll look into it around noon, let know if anyone else finds the root cause.'",
         summary:
@@ -167,7 +167,7 @@ export default function InteractiveDemo() {
             <span className="serif-accent text-primary">think</span> in real time.
           </h2>
           <p className="body-lg mx-auto mt-5 max-w-xl">
-            Toggle a channel, feed in a raw notification, and see Ika
+            Toggle a channel, feed in a raw notification, and see Capri
             synthesize a summary and schedule the next action.
           </p>
         </div>
@@ -283,7 +283,7 @@ export default function InteractiveDemo() {
                   {isProcessing ? (
                     <>
                       <RefreshCw className="h-4 w-4 animate-spin" />
-                      Ika is summarizing...
+                      Capri is summarizing...
                     </>
                   ) : !activeApp.isConnected ? (
                     "Authorize app connection above"
@@ -362,7 +362,7 @@ export default function InteractiveDemo() {
                     <div className="flex items-center justify-between border-t border-line pt-4 text-[10px] text-ink-muted">
                       <span className="flex items-center gap-1.5 font-bold uppercase tracking-[0.16em]">
                         <CheckCircle className="h-3.5 w-3.5 text-primary" />
-                        Processed by Ika
+                        Processed by Capri
                       </span>
                       <a
                         href="#features"

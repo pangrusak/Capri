@@ -184,13 +184,13 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
             <Link href="/" className="flex items-center gap-3 min-w-0 group">
               <img
                 src="/logo.png"
-                alt="Ika Logo"
+                alt="Capri Logo"
                 className="w-9 h-9 rounded-xl object-cover border border-line shrink-0 group-hover:rotate-6 transition-transform"
               />
               {!isCollapsed && (
                 <div className="truncate">
                   <span className="text-base font-bold tracking-tight text-ink block leading-none">
-                    Ika
+                    Capri
                   </span>
                   <span className="block text-[9px] tracking-[0.22em] text-ink-muted font-mono font-bold uppercase mt-1">
                     AI Workspace

@@ -44,7 +44,7 @@ export default function SettingsPage() {
           </label>
           <input
             type="email"
-            value={user?.email || "guest-preview@ika.io"}
+            value={user?.email || "guest-preview@capri.io"}
             disabled
             className="w-full bg-zinc-50 dark:bg-zinc-950/40 border border-zinc-200 dark:border-zinc-900 rounded-xl py-3 px-4 text-xs text-zinc-400 dark:text-zinc-500 outline-none cursor-not-allowed"
           />

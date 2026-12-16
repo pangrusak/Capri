@@ -4,7 +4,7 @@ import { insforge } from "@/lib/insforge";
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const code = searchParams.get("code");
-  const state = searchParams.get("state") || "optimus_gmail_auth";
+  const state = searchParams.get("state") || "capri_gmail_auth";
   const mockEmail = searchParams.get("email") || "mihsan.dev@gmail.com";
 
   const clientId = process.env.GOOGLE_CLIENT_ID;
@@ -25,7 +25,7 @@ export async function GET(request: Request) {
 
   // Helper to save credentials in the users table
   const saveToDatabase = async (userId: string, credentials: any) => {
-    if (!userId || userId === "optimus_gmail_auth") return;
+    if (!userId || userId === "capri_gmail_auth") return;
     try {
       const { error: dbErr } = await insforge.database
         .from("users")

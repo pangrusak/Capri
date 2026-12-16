@@ -11,7 +11,7 @@ const navLinks = [
   { label: "Features", href: "#features" },
   { label: "Integrations", href: "/integrations" },
   { label: "Playground", href: "#demo" },
-  { label: "GitHub", href: "https://github.com/mihsanalam/Optimus", external: true },
+  { label: "GitHub", href: "https://github.com/pangrusak/Capri", external: true },
 ];
 
 export default function Navbar() {
@@ -25,10 +25,10 @@ export default function Navbar() {
           <Link href="/" className="flex items-center gap-2.5 group">
             <img
               src="/logo.png"
-              alt="Ika Logo"
+              alt="Capri Logo"
               className="h-9 w-9 rounded-xl object-cover border border-line group-hover:rotate-6 transition-transform"
             />
-            <span className="text-lg font-bold tracking-tight">Ika</span>
+            <span className="text-lg font-bold tracking-tight">Capri</span>
             <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-ink-muted">
               <Sparkles className="h-2.5 w-2.5 text-primary" />
               Beta

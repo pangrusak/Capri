@@ -565,7 +565,7 @@ export const whatsappManager = {
 
           const messages = liveMessages.length > 0 ? liveMessages : [
             { id: "msg_live_1", from: "Sarah Miller", body: "Can we check the wireframes?", time: new Date().toISOString() },
-            { id: "msg_live_2", from: "Dev Ops Bot", body: "Optimus deployment is active.", time: new Date().toISOString() },
+            { id: "msg_live_2", from: "Dev Ops Bot", body: "Capri deployment is active.", time: new Date().toISOString() },
             { id: "msg_live_3", from: "FSD Batch-1009 (B)", senderName: "Mihsan", body: "Don't forget the assignment submission tonight by 11 PM!", time: new Date().toISOString() }
           ];
 

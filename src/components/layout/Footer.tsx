@@ -13,10 +13,10 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <img
                 src="/logo.png"
-                alt="Ika Logo"
+                alt="Capri Logo"
                 className="h-9 w-9 rounded-xl object-cover border border-line"
               />
-              <span className="text-lg font-bold tracking-tight">Ika</span>
+              <span className="text-lg font-bold tracking-tight">Capri</span>
             </div>
             <p className="body-lg max-w-sm">
               Your personal AI assistant orchestrating background syncs, smart
@@ -25,7 +25,7 @@ export default function Footer() {
             </p>
             <div className="flex gap-2">
               {[
-                { icon: <Github className="h-4 w-4" />, href: "https://github.com/mihsanalam/Optimus", label: "GitHub" },
+                { icon: <Github className="h-4 w-4" />, href: "https://github.com/pangrusak/Capri", label: "GitHub" },
                 { icon: <Twitter className="h-4 w-4" />, href: "#", label: "Twitter" },
                 { icon: <MessageSquare className="h-4 w-4" />, href: "#", label: "Community" },
               ].map((s) => (
@@ -66,7 +66,7 @@ export default function Footer() {
               <h4 className="eyebrow text-[10px] text-ink-muted">Developers</h4>
               <ul className="space-y-2.5">
                 {[
-                  { l: "GitHub repo", h: "https://github.com/mihsanalam/Optimus" },
+                  { l: "GitHub repo", h: "https://github.com/pangrusak/Capri" },
                   { l: "API docs", h: "#" },
                   { l: "Changelog", h: "#" },
                 ].map((x) => (
@@ -103,12 +103,12 @@ export default function Footer() {
             className="text-gradient leading-[0.8] font-extrabold tracking-[-0.06em] text-center"
             style={{ fontSize: "clamp(4rem, 18vw, 17rem)" }}
           >
-            IKA
+            CAPRI
           </p>
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-line py-7 text-[11px] text-ink-muted sm:flex-row">
-          <p>© {new Date().getFullYear()} Ika. Built for focus.</p>
+          <p>© {new Date().getFullYear()} Capri. Built for focus.</p>
           <div className="flex gap-6">
             <a href="#" className="transition-colors hover:text-ink">
               Privacy

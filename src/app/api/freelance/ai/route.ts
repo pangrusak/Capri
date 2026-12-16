@@ -22,7 +22,7 @@ export async function POST(request: Request) {
       }
 
       const prompt = `
-You are the Optimus AI Lead Hunter.
+You are the Capri AI Lead Hunter.
 Analyze the following voice transcription of a freelancer hunting clients. They will dictate information about one or more people/companies they want to contact (including name, profile url/linkedin, phone, email, website, and other details).
 
 Extract this information into a structured JSON array of lead objects.
@@ -73,7 +73,7 @@ Here is the transcription:
       }
 
       const prompt = `
-You are the Optimus AI CRM assistant.
+You are the Capri AI CRM assistant.
 Summarize the following client notes into a highly structured, bulleted format. 
 Focus on:
 1. Current status / recent progress
@@ -107,7 +107,7 @@ Here are the client notes:
 
       const { name, url, phone, email, website, owner_name, category, what_need, notes: contactNotes } = contact;
       const prompt = `
-You are Optimus, an elite freelance outreach specialist.
+You are Capri, an elite freelance outreach specialist.
 Write a personalized, highly engaging cold outreach pitch for this lead:
 - Company/Name: ${name}
 - Owner Name: ${owner_name || "N/A"}
