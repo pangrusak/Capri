@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { DEFAULT_NVIDIA_MODEL, nvidiaJsonCompletion } from '@/lib/nvidia';
 
 const SYSTEM_PROMPT = `You are Capri, the voice interface for a personal AI assistant. Interpret what the user wants and respond ONLY with valid JSON — no markdown, no explanation.
 
@@ -43,12 +44,31 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'No command provided' }, { status: 400 });
     }
 
+    const nvidiaKey = process.env.NVIDIA_API_KEY;
     const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json({ error: 'Gemini API key is not configured' }, { status: 500 });
+    if (!apiKey && !nvidiaKey) {
+      return NextResponse.json({ error: 'No AI provider configured (set NVIDIA_API_KEY or GEMINI_API_KEY)' }, { status: 500 });
     }
 
-    const genAI = new GoogleGenerativeAI(apiKey);
+    if (nvidiaKey) {
+      // Free NVIDIA NIM path: one fast model, JSON returned directly.
+      const modelName = process.env.NVIDIA_MODEL || DEFAULT_NVIDIA_MODEL;
+      try {
+        const parsed = await nvidiaJsonCompletion({
+          system: SYSTEM_PROMPT,
+          user: command,
+          temperature: 0.2,
+          maxTokens: 1024,
+          model: modelName,
+        });
+        return NextResponse.json(parsed);
+      } catch (err: any) {
+        console.warn(`[Voice API] NVIDIA model ${modelName} failed:`, err.message);
+        if (!apiKey) throw err;
+      }
+    }
+
+    const genAI = new GoogleGenerativeAI(apiKey as string);
     const modelsToTry = ["gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-pro"];
     let lastError: any = null;
 

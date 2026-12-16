@@ -1,16 +1,18 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { nvidiaJsonCompletion } from "@/lib/nvidia";
 
 export async function invokeGeminiAI(unifiedPayload: string) {
   // Use the same API key as the existing chat module
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error("Gemini API key is required.");
+  const nvidiaKey = process.env.NVIDIA_API_KEY;
+  if (!apiKey && !nvidiaKey) {
+    throw new Error("No AI provider configured (set NVIDIA_API_KEY or GEMINI_API_KEY).");
   }
 
-  const genAI = new GoogleGenerativeAI(apiKey);
-  
+  const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
+
   // We use gemini-2.5-flash as specified in your diagram and chat module
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI ? genAI.getGenerativeModel({ model: "gemini-2.5-flash" }) : null;
 
   const systemPrompt = `You are the Capri AI Intelligence Engine. 
 You will receive a JSON string containing recent, unread data from the user's connected apps (Gmail, Slack, WhatsApp, etc).
@@ -45,7 +47,17 @@ DO NOT wrap the response in markdown blocks like \`\`\`json. Return ONLY the raw
 `;
 
   try {
-    const result = await model.generateContent({
+    if (nvidiaKey) {
+      // Free NVIDIA NIM path takes priority when configured.
+      return await nvidiaJsonCompletion({
+        system: systemPrompt,
+        user: `DATA PAYLOAD:\n${unifiedPayload}`,
+        temperature: 0.2,
+        maxTokens: 2048,
+      });
+    }
+
+    const result = await (model as any).generateContent({
       contents: [{ role: "user", parts: [{ text: `DATA PAYLOAD:\n${unifiedPayload}` }] }],
       systemInstruction: { role: "system", parts: [{ text: systemPrompt }] },
       generationConfig: {
@@ -71,11 +83,12 @@ DO NOT wrap the response in markdown blocks like \`\`\`json. Return ONLY the raw
 
 export async function prioritizeTasksWithAI(tasks: any[]) {
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error("Gemini API key is required.");
+  const nvidiaKey = process.env.NVIDIA_API_KEY;
+  if (!apiKey && !nvidiaKey) {
+    throw new Error("No AI provider configured (set NVIDIA_API_KEY or GEMINI_API_KEY).");
   }
 
-  const genAI = new GoogleGenerativeAI(apiKey);
+  const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
 
   const systemPrompt = `You are the Capri AI Task Prioritization Engine.
 You will receive a JSON list of tasks.
@@ -94,12 +107,26 @@ You MUST return the output as a strictly formatted JSON array of objects:
 DO NOT wrap the response in markdown blocks like \`\`\`json. Return ONLY the raw JSON array.
 `;
 
+  if (nvidiaKey) {
+    try {
+      return await nvidiaJsonCompletion({
+        system: systemPrompt,
+        user: JSON.stringify(tasks),
+        temperature: 0.2,
+        maxTokens: 2048,
+      });
+    } catch (error: any) {
+      console.error(`[AI Engine] Failed to prioritize tasks with NVIDIA:`, error.message);
+      return [];
+    }
+  }
+
   let attempt = 0;
   while (attempt < 2) {
     try {
       const modelName = attempt === 0 ? "gemini-2.5-flash" : "gemini-2.5-pro";
-      const model = genAI.getGenerativeModel({ model: modelName });
-      
+      const model = (genAI as any).getGenerativeModel({ model: modelName });
+
       const result = await model.generateContent({
         contents: [{ role: "user", parts: [{ text: JSON.stringify(tasks) }] }],
         systemInstruction: { role: "system", parts: [{ text: systemPrompt }] },

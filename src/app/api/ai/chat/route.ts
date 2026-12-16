@@ -14,6 +14,7 @@ import {
 } from "@/lib/gmailHelper";
 import { insforge } from "@/lib/insforge";
 import { whatsappManager } from "@/lib/whatsappManager";
+import { createNvidiaChat, DEFAULT_NVIDIA_MODEL } from "@/lib/nvidia";
 
 export async function POST(request: Request) {
   let messages: any[] = [];
@@ -42,15 +43,18 @@ export async function POST(request: Request) {
     }
 
     const apiKey = customApiKey || process.env.GEMINI_API_KEY;
+    // Free NVIDIA NIM path: used when NVIDIA_API_KEY is set (custom GEMINI key in settings still wins for Gemini).
+    const nvidiaKey = customApiKey ? "" : (process.env.NVIDIA_API_KEY || "");
+    const nvidiaModel = process.env.NVIDIA_MODEL || DEFAULT_NVIDIA_MODEL;
 
-    if (!apiKey) {
+    if (!apiKey && !nvidiaKey) {
       return NextResponse.json({
         success: false,
-        error: "Gemini API key is required. Please set it in settings or environment."
+        error: "No AI provider configured. Set NVIDIA_API_KEY (free at build.nvidia.com) or GEMINI_API_KEY."
       }, { status: 400 });
     }
 
-    const genAI = new GoogleGenerativeAI(apiKey);
+    const genAI = new GoogleGenerativeAI(apiKey || "unused");
 
     // Resolve Gmail access token (favoring request body token first, falling back to database credentials)
     const resolved = await getValidGmailToken({
@@ -138,14 +142,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: "Empty message payload" }, { status: 400 });
     }
 
-    const modelsToTry = ["gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-pro"];
+    const modelsToTry = nvidiaKey
+      ? [nvidiaModel]
+      : ["gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-pro"];
     let lastError: any = null;
     let responseText = "";
 
     for (const modelName of modelsToTry) {
       try {
-        const model = genAI.getGenerativeModel({
-          model: modelName,
+        const modelOptions = {
           systemInstruction: (systemInstruction || "You are Capri, a personal AI workflow assistant.") + dynamicContext,
           tools: [
             {
@@ -309,11 +314,19 @@ export async function POST(request: Request) {
               ]
             }
           ] as any
-        });
+        };
 
-        const chat = model.startChat({
-          history: formattedHistory
-        });
+        const chat = nvidiaKey
+          ? createNvidiaChat({
+              apiKey: nvidiaKey,
+              model: modelName,
+              systemInstruction: modelOptions.systemInstruction,
+              functionDeclarations: (modelOptions.tools[0] as any).functionDeclarations,
+              history: formattedHistory,
+            })
+          : genAI.getGenerativeModel({ model: modelName, ...modelOptions }).startChat({
+              history: formattedHistory
+            });
 
         const result = await chat.sendMessage(lastMessage.content);
         const response = result.response;
@@ -321,7 +334,7 @@ export async function POST(request: Request) {
 
         if (functionCalls && functionCalls.length > 0) {
           const call = functionCalls[0];
-          console.log("[Gemini Tool Call]:", call.name, call.args);
+          console.log("[AI Tool Call]:", call.name, call.args);
 
           const isGoogleTool = call.name.toLowerCase().includes("gmail") || call.name.toLowerCase().includes("calendar");
           if (isGoogleTool && !tokenToUse) {
